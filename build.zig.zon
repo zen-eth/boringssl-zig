@@ -1,16 +1,16 @@
 .{
     .name = .boringssl,
     .version = "0.1.0",
-    .fingerprint = 0x5f0947d2595ed256,
-    .minimum_zig_version = "0.14.0",
+    .fingerprint = 0x5f0947d253769162,
+    .minimum_zig_version = "0.14.1",
     .paths = .{
         "build.zig",
         "build.zig.zon",
     },
     .dependencies = .{
         .ssl = .{
-            .url = "git+https://github.com/google/boringssl#535cc391915c37912ff9b3edb0cff9b3c5c77db0",
-            .hash = "N-V-__8AADGOTAg2qy2JMjVSleelXVWZhf9UTIjkuioQsv9-",
+            .url = "git+https://github.com/google/boringssl#29cd444602d2153326db31b78d12b2a0f6c49e70",
+            .hash = "N-V-__8AAN0hcwia_Kj5GDzXrtztwnociAvEWYkD9qQF93sA",
         },
     },
 }
