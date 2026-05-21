@@ -133,8 +133,16 @@ pub fn build(b: *std.Build) void {
     }
 
     // Prevent va_list typedef conflict between Zig's built-in stdarg.h
-    // and the macOS SDK's _va_list.h.
+    // and the platform SDK's va_list typedef.
     ssl_translate.defineCMacro("_VA_LIST_T", null);
+    // On the macOS SDK (Xcode 26.2+), defining _VA_LIST_T suppresses the
+    // SDK's `typedef __darwin_va_list va_list`, which would otherwise leave
+    // va_list undefined for _stdio.h's vararg declarations. Map va_list to
+    // aro's builtin so every use resolves to one known type (also avoids the
+    // char* vs void* mismatch between aro and the SDK).
+    if (os_tag.isDarwin()) {
+        ssl_translate.defineCMacro("va_list", "__builtin_va_list");
+    }
 
     const ssl_mod = b.addModule("ssl", .{
         .root_source_file = ssl_translate.getOutput(),
